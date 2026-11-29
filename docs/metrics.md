@@ -62,3 +62,17 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | CI run duration                          | n/a              | 1 min 20s                                   |
 | Manual accessibility checks              | not done         | 5 of 5 passed                               |
 | Lighthouse /projects (P / A / BP / SEO)  | not measured     | 99 / 100 / 100 / 100                        |
+
+## Fase 7b Profile photo & card animation
+
+- Date: 2026-11-__
+
+| Metric                                  | Before (Fase 7)            | After (Fase 7b)                                  |
+| --------------------------------------- | -------------------------- | ------------------------------------------------ |
+| Profile photo                           | none                       | Hero + link preview image                        |
+| Card animation                          | border color on hover only | fade-up on scroll, lift on hover, fade on filter |
+| Animation libraries (JS)                | none                       | none (CSS only)                                  |
+| End-to-end tests (Playwright)           | 32, 31 pass, 1 skip        | 38, 37 pass, 1 skip                              |
+| WCAG 2.1 A/AA violations (axe)          | 0                          | 0                                                |
+| Lighthouse Home, mobile (P / LCP)       | __ / __ s                  | 99 / 2.0 s                                       |
+| Lighthouse /projects, mobile (P / LCP)  | 99 / __ s                  | 99 / 2.0 s                                       |
