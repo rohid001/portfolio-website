@@ -1,4 +1,4 @@
-// Gambar preview 1200x360 saat link website dibagikan (LinkedIn, Whatsapp, X).
+// Gambar preview 1200x630 saat link website dibagikan (LinkedIn, Whatsapp, X).
 // Dibuat dari kode saat build, jadi selalu sesuai isi profile.ts
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";

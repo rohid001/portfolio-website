@@ -47,7 +47,7 @@ Di browser lama kartu langsung tampil seperti biasa, tanpa animasi. */
   @supports (animation-timeline: view()) {
     .reveal {
       animation: reveal linear both;
-      /* Wajib ditulis setelah "animation", karen shorthand itu mereset animation-timeline */
+      /* Wajib ditulis setelah "animation", karena shorthand itu mereset animation-timeline */
       animation-timeline: view();
       /* Mulai saat kartu mulai masuk dari bawah layar, selesai saat 75% bagiannya terlihat */
       animation-range: entry 0% entry 75%;

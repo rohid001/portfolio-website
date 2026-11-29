@@ -11,7 +11,7 @@ export function Hero() {
 
     return (
         <Container className="py-20 sm:py-28">
-            {/* Dua kolom di layar lebar (teks kiei, foto kanan); di HP foot tampil di atas teks */}
+            {/* Dua kolom di layar lebar (teks kiri, foto kanan); di HP foot tampil di atas teks */}
             <div className="flex flex-col-reverse gap-10 md:flex-row md:items-center md:justify-between">
                 <div>
                     <p className="text-sm font-medium uppercase tracking-widest text-sky-700 dark:text-sky-400">
@@ -52,7 +52,7 @@ export function Hero() {
                     height={profile.photo.height}
                     preload
                     sizes="(min-width: 1024px) 288px, (min-width: 768px) 240px, 160px"
-                    className="h-auto w-40 shrink-0 rounded-2xl border-zinc-200 md:w-60 lg:w-72 dark:border-zinc-800"
+                    className="h-auto w-40 shrink-0 rounded-2xl border border-zinc-200 md:w-60 lg:w-72 dark:border-zinc-800"
                 />
             </div>
         </Container>

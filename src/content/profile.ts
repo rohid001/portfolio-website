@@ -52,7 +52,7 @@ export const profile: Profile = {
     // Foto profil di Hero dan gambar preview link (Fase 7b)
     photo: {
         src: "/images/profile/rohid-aji-sunan.jpg",
-        alt: "Potrait of Rohid Aji Sunan smiling in a navy batik shirt",
+        alt: "Portrait of Rohid Aji Sunan smiling in a navy batik shirt",
         width: 1234,
         height: 1645,
     },

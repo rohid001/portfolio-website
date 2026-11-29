@@ -50,7 +50,7 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 
 ## Fase 7 Quality & testing
 
-- Date: 2026-11-__
+- Date: 2026-11-28
 - CI: GitHub Actions, workflow "CI" on every push to main
 
 | Metric                                   | Before (Fase 6)  | After (Fase 7)                              |
@@ -65,7 +65,7 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 
 ## Fase 7b Profile photo & card animation
 
-- Date: 2026-11-__
+- Date: 2026-11-29
 
 | Metric                                  | Before (Fase 7)            | After (Fase 7b)                                  |
 | --------------------------------------- | -------------------------- | ------------------------------------------------ |
@@ -74,5 +74,5 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | Animation libraries (JS)                | none                       | none (CSS only)                                  |
 | End-to-end tests (Playwright)           | 32, 31 pass, 1 skip        | 38, 37 pass, 1 skip                              |
 | WCAG 2.1 A/AA violations (axe)          | 0                          | 0                                                |
-| Lighthouse Home, mobile (P / LCP)       | __ / __ s                  | 99 / 2.0 s                                       |
-| Lighthouse /projects, mobile (P / LCP)  | 99 / __ s                  | 99 / 2.0 s                                       |
+| Lighthouse Home, mobile (P / LCP)       | 99 / not measured          | 99 / 2.0 s                                       |
+| Lighthouse /projects, mobile (P / LCP)  | 99 / not measured          | 99 / 2.0 s                                       |

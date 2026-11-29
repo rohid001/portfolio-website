@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
     const hiddenTags = project.stack.length - MAX_TAGS;
 
     return (
-        // reveal: animasi muncul saat discroll (global.css). Saat disorot mouse atau keyboard,
+        // reveal: animasi muncul saat discroll (globals.css). Saat disorot mouse atau keyboard,
         // kartu naik 4px; motion-safe: hanya bila pengunjung tidak memilih "kurangi animasi"
         <article className="reveal relative flex flex-col rounded-xl border border-zinc-200 p-6 transition hover:border-sky-700 focus-within:border-sky-700 
         motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1 dark:border-zinc-800 dark:hover:border-sky-400 dark:focus-within:border-sky-400">
