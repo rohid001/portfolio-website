@@ -52,6 +52,11 @@ if (!existsSync(`public${profile.cv.url}`)) {
 if (countWords(profile.availability) > MAX_SUMMARY_WORDS) {
     errors.push(`profile.availability: more than ${MAX_SUMMARY_WORDS} words`);
 }
+// Foto profil (Fase 7b): file harus ada dan punya teks alternatif yang jelas
+if (!existsSync(`public${profile.photo.src}`)) {
+    errors.push(`profile.photo: file not found (public${profile.photo.src})`);
+}
+if (countWords(profile.photo.alt) < 5) errors.push("profile.photo: alt text needs at least 5 words");
 checkUrl(site.url, "site.url");
 if (site.url.endsWith("/")) errors.push("site.url: remove the trailing slash");
 // Deskripsi yang terlalu panjang biasanya terpotong di hasil pencarian Google

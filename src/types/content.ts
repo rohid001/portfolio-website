@@ -55,6 +55,7 @@ export type Profile = {
     publications: Publication[];
     availability: string; // satu kalimat di bagian Contact: peran yang dicari
     cv: CvFile;
+    photo: ProjectImage; // foto profil; bentuk datanya sama dengan screenshot project
 };
 
 export type SkillGroup = {
