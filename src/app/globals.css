@@ -19,3 +19,38 @@
     scroll-behavior: smooth;
   }
 }
+
+/* --- Animasi (Fase 7b) --- */
+@theme {
+  /* Utility animate-fade-in: daftar project muncul pelan setiap filter diganti */
+  --animate-fade-in: fade-in 0.3s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Kartu project muncul pelan (fade + naik 1rem) saat masuk layar, mengikuti scroll.
+Memakai transform, bukan translate, supaya tidak bentrok dengan hover kartu. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* Hanya aktif bila pengunjung tidak memilih "kurangi animasi" dan browser mendukung scroll-driven animation.
+Di browser lama kartu langsung tampil seperti biasa, tanpa animasi. */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      /* Wajib ditulis setelah "animation", karen shorthand itu mereset animation-timeline */
+      animation-timeline: view();
+      /* Mulai saat kartu mulai masuk dari bawah layar, selesai saat 75% bagiannya terlihat */
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
