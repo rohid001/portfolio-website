@@ -1,5 +1,7 @@
 // Gambar preview 1200x360 saat link website dibagikan (LinkedIn, Whatsapp, X).
 // Dibuat dari kode saat build, jadi selalu sesuai isi profile.ts
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
@@ -8,6 +10,9 @@ export const alt = `${profile.name}: ${profile.roles.join(", ")}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Foto profil dibaca sekali saat build, lalu disisipkan sebagai data URL (Fase 7b)
+const photoData = await readFile(join(process.cwd(), "public", profile.photo.src), "base64");
+const photoSrc = `data:image/jpeg;base64,${photoData}`
 
 export default function OpengraphImage() {
     return new ImageResponse(
@@ -25,14 +30,19 @@ export default function OpengraphImage() {
                     color: "#fafafa", // zinc-50
                 }}
             >
-                <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div style={{ fontSize: 30, color: "#38bdf8", letterSpacing: 2 }}>
-                        {profile.roles.join(" · ").toUpperCase()}
+                {/* Baris atas: teks di kiri, foto di kanan */}
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 48 }}>
+                    <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                        <div style={{ fontSize: 24, color: "#38bdf8", letterSpacing: 1 }}>
+                            {profile.roles.join(" · ").toUpperCase()}
+                        </div>
+                        <div style={{ marginTop: 24, fontSize: 76 }}>{profile.name}</div>
+                        <div style={{ marginTop: 24, fontSize: 34, color: "#a1a1aa" }}>
+                            {profile.tagline}
+                        </div>
                     </div>
-                    <div style={{ marginTop: 24, fontSize: 84 }}>{profile.name}</div>
-                    <div style={{ marginTop: 24, fontSize: 38, color: "#a1a1aa", maxWidth: 950 }}>
-                        {profile.tagline}
-                    </div>
+                    {/* Ukuran 240x320 mengikuti rasio foto asli 3:4 */}
+                    <img src={photoSrc} alt="" width={240} height={320} style={{ borderRadius: 24 }} />
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#a1a1aa" }}>
                     <div>{profile.location}</div>
