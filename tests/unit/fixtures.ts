@@ -1,4 +1,4 @@
-// Data project palsu untuk test, supaya test tidak berubah saat isi project.ts diedit.
+// Data project palsu untuk test, supaya test tidak berubah saat isi projects.ts diedit.
 import type { Project } from "@/types/content";
 
 // Membuat satu project lengkap; field yang perlu diuji bisa diganti lewat overrides

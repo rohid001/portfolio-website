@@ -47,3 +47,18 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | LinkedIn preview (Post Inspector)         | title "Hi, I'm Rohid." from the H1, no image, 3 warnings | image + title + description, canonical detected, 0 warnings |
 | Lighthouse SEO (mobile, median of 3)      | 100                                                    | 100                                              |
 | Pages indexed by Google                   | pending                                                | 3 of 4 known (sitemap: 8), 1 crawled but not indexed (as of 2026-11-23)         |
+
+## Fase 7 Quality & testing
+
+- Date: 2026-11-__
+- CI: GitHub Actions, workflow "CI" on every push to main
+
+| Metric                                   | Before (Fase 6)  | After (Fase 7)                              |
+| ---------------------------------------- | ---------------- | ------------------------------------------- |
+| Unit tests (Vitest)                      | 0                | 18 in 4 files, all passing                  |
+| End-to-end tests (Playwright)            | 0                | 32 (16 x desktop + mobile), 31 pass, 1 skip |
+| WCAG 2.1 A/AA violations (axe)           | not measured     | 0 (4 pages x light/dark x 2 viewports)      |
+| Automated checks per push                | Vercel build only | 7 steps in CI                              |
+| CI run duration                          | n/a              | 1 min 20s                                   |
+| Manual accessibility checks              | not done         | 5 of 5 passed                               |
+| Lighthouse /projects (P / A / BP / SEO)  | not measured     | 99 / 100 / 100 / 100                        |

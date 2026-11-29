@@ -1,4 +1,4 @@
-// Uji SEO dari Fase 6, robots.txx, sitemap, dan tag Open Graph.
+// Uji SEO dari Fase 6, robots.txt, sitemap, dan tag Open Graph.
 import { expect, test } from "@playwright/test";
 import { projects } from "../../src/content/projects";
 import { site } from "../../src/content/site";
@@ -12,14 +12,14 @@ test("robots.txt points to a sitemap that lists every page", async ({ request })
     // Home + Projects + satu halaman per case study
     expect(urls).toHaveLength(projects.length + 2);
 
-    // Setiap alamat di sitemap benar-benar (dicek di server lokal)
+    // Setiap alamat di sitemap benar-benar terbuka (dicek di server lokal)
     for (const url of urls) {
         const path = url.replace(site.url, "") || "/";
         expect((await request.get(path)).status(), path).toBe(200);
     }
 });
 
-test("each case study its own Open Graph image", async ({ page }) => {
+test("each case study has its own Open Graph image", async ({ page }) => {
     const project = projects[0];
     await page.goto(`/projects/${project.slug}`);
 

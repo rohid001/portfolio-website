@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 import { profile } from "../../src/content/profile";
 
-test("shows the name adn a working CV download", async ({ page, request }) => {
+test("shows the name and a working CV download", async ({ page, request }) => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText(profile.shortName);
@@ -30,7 +30,7 @@ test("copies the email address to the clipboard", async ({ page, context }) => {
 
 test("lets keyboard users skip straight to the content", async ({ page, isMobile }) => {
     // Perangkat sentuh tidak memakai tombol Tab
-    test.skip(isMobile, "keyboard test only on dekstop");
+    test.skip(isMobile, "keyboard test only on desktop");
     await page.goto("/");
 
     await page.keyboard.press("Tab");

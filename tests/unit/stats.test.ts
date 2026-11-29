@@ -1,4 +1,4 @@
-//Unit test untuk angka ringkas di Her (src/lib/stats.ts).
+//Unit test untuk angka ringkas di Hero (src/lib/stats.ts).
 import { describe, expect, it } from "vitest";
 import { getPortfolioStats } from "@/lib/stats";
 import { makeProject } from "./fixtures";
