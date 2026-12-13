@@ -46,7 +46,7 @@ Measured on the live site with Chrome Lighthouse (mobile, Incognito, median of 3
 ```text
 src/content/*.ts  ──┐
 (profile, skills,   │      ┌──────────────┐      ┌──────────────┐
- projects)          ├────▶ │  Next.js app │ ───▶ │    Vercel    │ ───▶ visitors
+ projects)          ├────▶ │  Next.js app │ ───▶│    Vercel    │ ───▶ visitors
 GitHub REST API  ───┘      │ (build time) │      │ (auto-deploy │
 (cached for 1 hour)        └──────────────┘      │  on git push)│
                                                  └──────────────┘

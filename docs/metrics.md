@@ -77,3 +77,28 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | Lighthouse Home, mobile (P / LCP)       | 99 / not measured          | 99 / 2.0 s                                       |
 | Lighthouse /projects, mobile (P / LCP)  | 99 / not measured          | 99 / 2.0 s                                       |
 | Hero background                         | none                       | soft CSS gradient (0 KB), min. contrast 4.95:1   |
+
+## Fase 8 Final results
+
+- Date: 2026-12-13
+- Site: https://portfolio-website-nu-eight-10.vercel.app
+- Reading test: __ non-technical readers, same device, stopwatch, stop at "done" or 120 s.
+  Each reader read one project on GitHub and the other project on the website (order swapped between readers),
+  then answered 3 questions: problem / what Rohid did / result.
+
+| Reader               | GitHub README (seconds / correct) | Website case study (seconds / correct) |
+| -------------------- | --------------------------------- | -------------------------------------- |
+| Reader 1             | __ s / __ of 3                    | __ s / __ of 3                         |
+| Reader 2             | __ s / __ of 3                    | __ s / __ of 3                         |
+| Reader 3             | __ s / __ of 3                    | __ s / __ of 3                         |
+| **Median**           | **__ s / __ of 3**                | **__ s / __ of 3**                     |
+
+| Metric                                         | Before (Fase 0)                   | After (Fase 8)                     |
+| ---------------------------------------------- | --------------------------------- | ---------------------------------- |
+| Lighthouse Home, mobile (P / A / BP / SEO)     | 98 / 100 / 100 / 100 (placeholder) | 99 / 100 / 100 / 100              |
+| Lighthouse /projects, mobile (P / A / BP / SEO) | page did not exist               | 100 / 100 / 100 / 100              |
+| Lighthouse case study, mobile (P / A / BP / SEO) | page did not exist              | 100 / 100 / 100 / 100              |
+| Pages indexed by Google                        | 0                                 | 5 of 8 (as of 2026-12-13)         |
+| Web analytics                                  | none                              | Vercel Web Analytics, production only, no cookies |
+| README                                         | create-next-app default           | portfolio README with results table |
+| Unused starter files in public/                | 5 SVG                             | 0                                  |
