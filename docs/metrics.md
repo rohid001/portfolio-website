@@ -76,7 +76,7 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | WCAG 2.1 A/AA violations (axe)          | 0                          | 0                                                |
 | Lighthouse Home, mobile (P / LCP)       | 99 / not measured          | 99 / 2.0 s                                       |
 | Lighthouse /projects, mobile (P / LCP)  | 99 / not measured          | 99 / 2.0 s                                       |
-| Hero background                         | none                       | soft CSS gradient (0 KB), min. contrast 4.95:1   |
+| Hero background                         | none                       | soft CSS gradient (0 KB), min. contrast 5.25:1   |
 
 ## Fase 8 Final results
 

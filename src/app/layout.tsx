@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         {/* Vercel Web Analytics: menghitung kunjungan per halaman tanpa cookie.
-        Hanya dipasang di deploy production level, supaya kunjungan preview dan uji lokal tidak ikut terhitng */}
+        Hanya dipasang di deploy production Vercel, supaya kunjungan preview dan uji lokal tidak ikut terhitung */}
         {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
