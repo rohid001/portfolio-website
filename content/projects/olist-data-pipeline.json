@@ -1,0 +1,48 @@
+{
+  "title": "Automated E-commerce Data Pipeline",
+  "order": 1,
+  "category": "Data Engineering",
+  "year": 2026,
+  "featured": true,
+  "summary": "A monthly pipeline that refreshes an e-commerce dashboard automatically, replacing 15 manual steps with scheduled, tested runs.",
+  "problem": "My earlier e-commerce dashboard needed 15 manual runs of notebooks and SQL files whenever the data changed, and nothing checked whether the numbers were still correct.",
+  "approach": [
+    "Loaded 26 months of orders into PostgreSQL month by month, safe to re-run.",
+    "Rebuilt the business logic as 30 tested dbt models, scheduled with Airflow.",
+    "Added a Kafka path that replayed orders as live events.",
+    "Set up GitHub Actions checks and a public Streamlit dashboard."
+  ],
+  "results": [
+    "26 of 26 monthly runs succeeded; the full history loads in about 8 minutes.",
+    "102 automated tests guard the data and the code.",
+    "9 of 10 results tables match the original analysis exactly; the 1 difference is explained."
+  ],
+  "highlights": [
+    {
+      "value": "15 → 0",
+      "label": "manual steps per month"
+    },
+    {
+      "value": "102",
+      "label": "automated tests"
+    },
+    {
+      "value": "26/26",
+      "label": "monthly runs succeeded"
+    }
+  ],
+  "stack": [
+    "Python",
+    "PostgreSQL",
+    "dbt",
+    "Airflow",
+    "Kafka",
+    "Docker",
+    "GitHub Actions",
+    "Streamlit"
+  ],
+  "githubRepo": "olist-data-pipeline",
+  "liveUrl": "https://olist-data-pipeline.streamlit.app",
+  "image": "/images/projects/olist-data-pipeline/image.png",
+  "imageAlt": "dbt lineage graph: raw order tables flow through staging and mart models into the Power BI and Streamlit dashboards."
+}

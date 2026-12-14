@@ -1,59 +1,66 @@
 // Data profil: dipakai di Hero, about, Contact, dan metadata website.
-import type { Profile } from "@/types/content";
+// Mulai Fase 9 isinya disimpan di content/profile.json dan diedit lewat dashboard /keystatic.
+// File ini membaca JSON tersebut lalu menyusunnya menjadi bentuk Profile yang dipakai komponen.
+import data from "../../content/profile.json" with { type: "json" };
+import { text, textList, type JsonText } from "../lib/content-json.ts";
+import { withImageSize } from "../lib/image-size.ts";
+import type { Profile } from "../types/content.ts";
+
+// Bentuk profile.json seperti yang ditulis Keystatic: semua teks boleh hilang (field dikosongkan)
+type ProfileFile = {
+    name?: JsonText;
+    shortName?: JsonText;
+    roles?: JsonText[];
+    tagline?: JsonText;
+    location?: JsonText;
+    photo?: JsonText;
+    photoAlt?: JsonText;
+    about?: JsonText[];
+    experience?: { organization?: JsonText; role?: JsonText; period?: JsonText; highlights?: JsonText[] }[];
+    education?: { school?: JsonText; degree?: JsonText; period?: JsonText }[];
+    publications?: { title?: JsonText; venue?: JsonText; year?: number | null; url?: JsonText }[];
+    availability?: JsonText;
+    email?: JsonText;
+    githubUsername?: JsonText;
+    socials?: { label?: JsonText; url?:JsonText }[];
+    cv?: { url?: JsonText; update?: JsonText };
+};
+
+// Variabel bertipe: TypeScript tetap memeriksa bentuk JSON saat typecheck
+const file: ProfileFile = data;
 
 export const profile: Profile = {
-    name: "Rohid Aji Sunan",
-    shortName: "Rohid",
-    roles: ["Data Analyst", "Data Scientist", "Data Engineer"],
-    tagline: "I turn raw data into dashboards, pipelines, and AI tools that people can trust.",
-    location: "Malang, Indonesia",
-    about: [
-        "I build end-to-end data projects: cleaning raw data and writing SQL, training language models for Bahasa Indonesia, and automating pipelines that run on their own.",
-        "I hold a bachelor's degree in Informatics from Universitas Muhammadiyah Malang and completed a Data Science Trainee program at Pusdatin, Indonesia's Ministry of Primary and Secondary Education.",
-        "I care about results that hold up. I check my own work for hidden mistakes, such as test data leaking into training, and I write down what I fixed.",
-    ],
-    email: "rohidajisunan185@gmail.com",
-    githubUsername: "rohid001",
-    socials: [
-        { label: "GitHub", url: "https://github.com/rohid001"},
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/rohidajisunan/"},
-    ],
-    education: [
-        {
-            school: "Universitas Muhammadiyah Malang",
-            degree: "Bachelor's degree in Informatics",
-            period: "Oct 2020 - Feb 2025",
-        },
-    ],
-    experience: [
-        {
-            organization: "Pusdatin, Ministry of Primary and Secondary Education (Kemendikdasmen)",
-            role: "Data Science Trainee",
-            period: "May 2026 - Jul 2026",
-            highlights: [
-                "Analysed citizen complaint reports with topic modeling and IndoBERT sentiment analysis.",
-                "Presented the findings to the internal team.",
-            ],
-        },
-    ],
-    publications: [
-        {
-            title: "Klasifikasi Hoax Berita Politik Menggunakan Algoritma LSTM dengan Penambahan Fitur Embedding GloVe",
-            venue: "JEPIN Vol. 10 No. 2 (SINTA 2)",
-            year: 2024,
-            url: "https://doi.org/10.26418/jp.v10i2.76042",
-        },
-    ],
-    availability: "I'm open to Data Analyst, Data Scientist, and Data Engineer roles. Based in Malang, open to relocation or remote work.",
+    name: text(file.name),
+    shortName: text(file.shortName),
+    roles: textList(file.roles),
+    tagline: text(file.tagline),
+    location: text(file.location),
+    about: textList(file.about),
+    email: text(file.email),
+    githubUsername: text(file.githubUsername),
+    socials: (file.socials ?? []).map((link) => ({ label: text(link.label), url: text(link.url) })),
+    education: (file.education ?? []).map((item) => ({
+        school: text(item.school),
+        degree: text(item.degree),
+        period: text(item.period),
+    })),
+    experience: (file.experience ?? []).map((job) => ({
+        organization: text(job.organization),
+        role: text(job.role),
+        period: text(job.period),
+        highlights: textList(job.highlights),
+    })),
+    publications: (file.publications ?? []).map((pub) => ({
+        title: text(pub.title),
+        venue: text(pub.venue),
+        year: pub.year ?? 0,
+        url: text(pub.url),
+    })),
+    availability: text(file.availability),
     cv: {
-        url: "/cv/rohid-aji-sunan-cv.pdf",
-        update: "Nov 2026"
+        url: text(file.cv?.url),
+        update: text(file.cv?.update),
     },
-    // Foto profil di Hero dan gambar preview link (Fase 7b)
-    photo: {
-        src: "/images/profile/rohid-aji-sunan.jpg",
-        alt: "Portrait of Rohid Aji Sunan smiling in a navy batik shirt",
-        width: 1234,
-        height: 1645,
-    },
+    // Lebar dan tinggi foto dibaca dari file gambarnya
+    photo: withImageSize(text(file.photo), text(file.photoAlt)),
 };

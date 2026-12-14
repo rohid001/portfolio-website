@@ -1,0 +1,47 @@
+{
+  "title": "Q&A Assistant for Indonesian Court Decisions",
+  "order": 3,
+  "category": "AI Engineering",
+  "year": 2026,
+  "featured": true,
+  "summary": "An AI assistant that answers questions about 51 court decisions with citations, and calculates statistics with SQL instead of guessing.",
+  "problem": "Court decisions are long PDF files: 1,333 pages for just 51 cases. Finding a sentence, a legal article, or a statistic across cases means hours of manual reading.",
+  "approach": [
+    "Extracted and cleaned the PDFs, and collected case facts into a database table.",
+    "Split each decision by legal section and indexed it for search.",
+    "Sent case questions to search plus an LLM, and statistics questions to SQL.",
+    "Masked witness names and built an 82-question test set."
+  ],
+  "results": [
+    "Answer accuracy rose from 87% to 94% after a careful error analysis.",
+    "Answers backed by the source documents rose from 77% to 96%.",
+    "Live demo online, also packaged with Docker."
+  ],
+  "highlights": [
+    {
+      "value": "94%",
+      "label": "answer accuracy"
+    },
+    {
+      "value": "96%",
+      "label": "answers backed by sources"
+    },
+    {
+      "value": "82",
+      "label": "test questions"
+    }
+  ],
+  "stack": [
+    "Python",
+    "Gemini API",
+    "Chroma",
+    "BM25",
+    "SQLite",
+    "Streamlit",
+    "Docker"
+  ],
+  "githubRepo": "Dataset-Narkotika-RAG",
+  "liveUrl": "https://rag-putusan-narkotika.streamlit.app/",
+  "image": "/images/projects/court-decisions-rag/image.png",
+  "imageAlt": "Streamlit app answering a question about a court case, with sample questions in the sidebar."
+}

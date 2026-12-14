@@ -1,0 +1,30 @@
+{
+  "title": "Public Complaints Analytics",
+  "order": 6,
+  "category": "Data Science",
+  "year": 2026,
+  "featured": false,
+  "summary": "Topic modeling and sentiment analysis of citizen complaint reports, built during my traineeship at the Ministry of Education.",
+  "problem": "A government complaints channel receives many free-text reports. The team needed a quick view of the main topics and how citizens feel about them.",
+  "approach": [
+    "Grouped complaints into topics with topic modeling.",
+    "Measured sentiment with IndoBERT and compared it with a lexicon baseline.",
+    "Combined topics and sentiment per institution and per month."
+  ],
+  "results": [
+    "Presented the findings to the internal team.",
+    "Code and data stay private until data use is approved."
+  ],
+  "highlights": [
+    {
+      "value": "2",
+      "label": "NLP models compared per task"
+    }
+  ],
+  "stack": [
+    "Python",
+    "IndoBERT",
+    "BERTopic",
+    "pandas"
+  ]
+}

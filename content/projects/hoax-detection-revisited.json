@@ -1,0 +1,42 @@
+{
+  "title": "Political Hoax Detection, Revisited",
+  "order": 4,
+  "category": "Data Science",
+  "year": 2026,
+  "featured": true,
+  "summary": "I re-examined my own published hoax-detection model, found three hidden flaws, and rebuilt it with honest evaluation.",
+  "problem": "My 2024 paper reported 98% accuracy for detecting political hoax news. A later review showed the model ignored most Indonesian words and leaked test data into training.",
+  "approach": [
+    "Audited the original dataset and code, and documented each flaw.",
+    "Rebuilt the model in PyTorch with Indonesian word embeddings (FastText).",
+    "Handled the class imbalance on training data only, so no test data leaks."
+  ],
+  "results": [
+    "The rebuilt model catches 99.2% of hoax articles, with 94.1% test accuracy.",
+    "Explained why the original 98% result was inflated.",
+    "Flagged a remaining risk: 41.7% of hoax articles share one fact-check template."
+  ],
+  "highlights": [
+    {
+      "value": "99.2%",
+      "label": "of hoaxes caught"
+    },
+    {
+      "value": "94.1%",
+      "label": "test accuracy"
+    },
+    {
+      "value": "3",
+      "label": "flaws found and fixed"
+    }
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "FastText",
+    "Jupyter"
+  ],
+  "githubRepo": "klasifikasi-hoax-lstm-revisited",
+  "image": "/images/projects/hoax-detection-revisited/image.png",
+  "imageAlt": "Bar chart comparing the original and revisited models on accuracy, precision, recall, and F1-score."
+}

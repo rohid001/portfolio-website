@@ -1,0 +1,34 @@
+{
+  "title": "Hoax Detection Paper (JEPIN 2024)",
+  "order": 5,
+  "category": "Data Science",
+  "year": 2024,
+  "featured": false,
+  "summary": "The code behind my 2024 journal paper on political hoax classification, kept exactly as published with a documented known issue.",
+  "problem": "Hoax political news spreads fast in Indonesia. The paper tested whether an LSTM model with word embeddings can tell hoax articles from valid ones.",
+  "approach": [
+    "Trained an LSTM model on 9,534 Indonesian political news articles.",
+    "Published the results in JEPIN, a SINTA 2 accredited journal."
+  ],
+  "results": [
+    "Reported 98.4% validation accuracy in the published paper.",
+    "Added a public note in 2026 explaining the embedding issue found later."
+  ],
+  "highlights": [
+    {
+      "value": "9,534",
+      "label": "news articles"
+    },
+    {
+      "value": "SINTA 2",
+      "label": "journal rank"
+    }
+  ],
+  "stack": [
+    "Python",
+    "TensorFlow",
+    "Keras",
+    "GloVe"
+  ],
+  "githubRepo": "klasifikasi-hoax-lstm-glove"
+}

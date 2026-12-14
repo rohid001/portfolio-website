@@ -1,0 +1,43 @@
+{
+  "groups": [
+    {
+      "name": "Data Analysis",
+      "skills": [
+        "SQL (PostgreSQL)",
+        "Python (pandas)",
+        "Power BI",
+        "Data quality audits"
+      ]
+    },
+    {
+      "name": "Data Science & NLP",
+      "skills": [
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "IndoBERT",
+        "Model evaluation"
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "skills": [
+        "dbt",
+        "Apache Airflow",
+        "Apache Kafka",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "name": "AI Engineering",
+      "skills": [
+        "RAG",
+        "Vector search (Chroma)",
+        "Gemini API",
+        "Streamlit",
+        "LLM evaluation"
+      ]
+    }
+  ]
+}

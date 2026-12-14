@@ -1,22 +1,14 @@
 // Daftar skill per kelompok: dipakai di bagian Skills (Fase 3).
-// Hanya tulis tool yang benar-benar dipakai di project.
-import type { SkillGroup } from "@/types/content";
+// Mulai Fase 9 isinya disimpan di content/skills.json dan diedit lewat dashboard /keystatic.
+import data from "../../content/skills.json" with { type: "json" };
+import { text, textList, type JsonText } from "../lib/content-json.ts";
+import type { SkillGroup } from "../types/content";
 
-export const skillGroups: SkillGroup[] = [
-    {
-        name: "Data Analysis",
-        skills: ["SQL (PostgreSQL)", "Python (pandas)", "Power BI", "Data quality audits"],
-    },
-    {
-        name: "Data Science & NLP",
-        skills: ["PyTorch", "TensorFlow", "scikit-learn", "IndoBERT", "Model evaluation"],
-    },
-    {
-        name: "Data Engineering",
-        skills: ["dbt", "Apache Airflow", "Apache Kafka", "Docker", "GitHub Actions"],
-    },
-    {
-        name: "AI Engineering",
-        skills: ["RAG", "Vector search (Chroma)", "Gemini API", "Streamlit", "LLM evaluation"],
-    },
-];
+type SkillsFile = { groups?: { name?: JsonText, skills?: JsonText[] }[] };
+
+const file: SkillsFile = data;
+
+export const skillGroups: SkillGroup[] = (file.groups ?? []).map((group) => ({
+    name: text(group.name),
+    skills: textList(group.skills),
+}));

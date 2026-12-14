@@ -1,0 +1,41 @@
+{
+  "title": "E-commerce Business Dashboard with SQL",
+  "order": 2,
+  "category": "Data Analysis",
+  "year": 2026,
+  "featured": true,
+  "summary": "A 5-page dashboard that shows an online marketplace where its revenue comes from and which customers it is losing.",
+  "problem": "A Brazilian marketplace with about 99,000 orders needed to know who its valuable customers are, how revenue changes over time, and which customers may stop buying.",
+  "approach": [
+    "Audited the raw data first and found 814 duplicate reviews before any analysis.",
+    "Wrote SQL with window functions for customer segments, growth rates, and churn.",
+    "Built a Power BI dashboard that reads the SQL results directly."
+  ],
+  "results": [
+    "97% of customers ordered only once, so keeping customers matters more than finding new ones.",
+    "Sao Paulo brings in 38.3% of revenue, 2.9 times the next state.",
+    "Found and fixed a random scoring bug by checking SQL against Python."
+  ],
+  "highlights": [
+    {
+      "value": "99K",
+      "label": "orders analysed"
+    },
+    {
+      "value": "97%",
+      "label": "one-time buyers"
+    },
+    {
+      "value": "5",
+      "label": "dashboard pages"
+    }
+  ],
+  "stack": [
+    "SQL (PostgreSQL)",
+    "Python (pandas)",
+    "Power BI"
+  ],
+  "githubRepo": "olist-sql-dashboard",
+  "image": "/images/projects/olist-sql-dashboard/image.png",
+  "imageAlt": "Overview page of the Power BI dashboard: total revenue, orders, customers, and a monthly revenue line chart."
+}
