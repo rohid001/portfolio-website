@@ -4,8 +4,8 @@ import { site } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
     return {
-        // Semua crawler boleh membaca semua halaman
-        rules: { userAgent: "*", allow: "/" },
+        // Semua halaman publik boleh dibaca: dashboard konten dan API-nya tidak (Fase 9)
+        rules: { userAgent: "*", allow: "/", disallow: ["/keystatic", "/api/"] },
         sitemap: `${site.url}/sitemap.xml`,
     };
 }
