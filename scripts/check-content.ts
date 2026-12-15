@@ -38,7 +38,14 @@ function checkCount(count: number, min: number, max: number, where: string): voi
     }
 }
 
+//Mencatat error bila teks wajib kosong (field yang dikosongkan di dashboard, Fase 9)
+function checkFilled(value: string, where: string): void {
+    if (value.trim() === "") errors.push(`${where}: must not be empty`);
+}
+
 // --- Tahap 1: profil dan skill ---
+checkFilled(profile.name, "profile.name");
+checkFilled(profile.tagline, "profile.tagline");
 checkCount(profile.about.length, 2, 4, "profile.about");
 if (!profile.email.includes("@")) errors.push("profile.email: not a valid email");
 profile.socials.forEach((link) => checkUrl(link.url, `profile.socials.${link.label}`));
@@ -79,6 +86,14 @@ for (const project of projects) {
     if (!SLUG_PATTERN.test(project.slug)) errors.push(`${where}: slug must be kebab-case`);
     if (seenSlugs.has(project.slug)) errors.push(`${where}: duplicate slug`);
     seenSlugs.add(project.slug);
+
+    checkFilled(project.title, `${where}.title`);
+    checkFilled(project.summary, `${where}.summary`);
+    checkFilled(project.problem, `${where}.problem`);
+    // Nama repo saja, tanpa "github.com/" atau spasi (Fase 9: diisi lewat dashboard)
+    if (project.githubRepo !== null && !/^[A-Za-z0-9._-]+$/.test(project.githubRepo)) {
+        errors.push(`${where}.githubRepo: use only the repository name, e.g. olits-sql-dashboard`);
+    }
 
     if (summaryWords > MAX_SUMMARY_WORDS) {
         errors.push(`${where}: summary has ${summaryWords} words (max ${MAX_SUMMARY_WORDS})`);
