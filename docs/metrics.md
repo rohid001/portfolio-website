@@ -116,5 +116,5 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | Invalid content reaching the live site      | possible if CI was ignored             | blocked: content check runs before every build |
 | Unit tests (Vitest)                         | 18                                     | 24                                      |
 | End-to-end tests (Playwright)               | 38, 37 pass, 1 skip                    | 42, 41 pass, 1 skip                     |
-| Lighthouse Home, mobile (P / A / BP / SEO)  | 99 / 100 / 100 / 100                   | 99 / 100 / 100 / 100                       |
+| Lighthouse Home, mobile (P / A / BP / SEO)  | 99 / 100 / 100 / 100                   | 100 / 100 / 100 / 100                       |
 | Cost                                        | Rp 0                                   | Rp 0                                    |
