@@ -53,7 +53,10 @@ if (countWords(profile.availability) > MAX_SUMMARY_WORDS) {
     errors.push(`profile.availability: more than ${MAX_SUMMARY_WORDS} words`);
 }
 // Foto profil (Fase 7b): file harus ada dan punya teks alternatif yang jelas
-if (!existsSync(`public${profile.photo.src}`)) {
+if (!/\.(jpe?g|png)$/i.test(profile.photo.src)) {
+    // Gambar preview link (opengraph-image) hanya bisa memakai JPG atau PNG (Fase9)
+    errors.push(`profile.photo: use a jpg or PNG file (${profile.photo.src || "empty"})`);
+}else if (!existsSync(`public${profile.photo.src}`)) {
     errors.push(`profile.photo: file not found (public${profile.photo.src})`);
 }
 if (countWords(profile.photo.alt) < 5) errors.push("profile.photo: alt text needs at least 5 words");

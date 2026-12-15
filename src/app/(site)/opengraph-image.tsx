@@ -12,7 +12,9 @@ export const contentType = "image/png";
 
 // Foto profil dibaca sekali saat build, lalu disisipkan sebagai data URL (Fase 7b)
 const photoData = await readFile(join(process.cwd(), "public", profile.photo.src), "base64");
-const photoSrc = `data:image/jpeg;base64,${photoData}`
+// Jenis gambar mengikuti ekstensi file, karena foto baru dari dashboard bisa JPG atau PNG (Fase 9)
+const photoType = profile.photo.src.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg"
+const photoSrc = `data:${photoType};base64,${photoData}`;
 
 export default function OpengraphImage() {
     return new ImageResponse(
