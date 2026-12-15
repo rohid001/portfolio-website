@@ -102,3 +102,19 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | Web analytics                                  | none                              | Vercel Web Analytics, production only, no cookies |
 | README                                         | create-next-app default           | portfolio README with results table |
 | Unused starter files in public/                | 5 SVG                             | 0                                  |
+
+## Fase 9 Content dashboard
+
+- Date: 2026-12-15
+- Dashboard: Keystatic at /keystatic (local mode on the laptop, GitHub mode on the live site)
+
+| Metric                                      | Before (Fase 8)                        | After (Fase 9)                          |
+| ------------------------------------------- | -------------------------------------- | --------------------------------------- |
+| Steps to add or edit a project              | 8 (edit .ts, check, test, build, push) | fill in a form and save                 |
+| Code files touched to update content        | at least 1                             | 0                                       |
+| Content that can be edited in the dashboard | none                                   | profile, about, experience, skills, projects, photo |
+| Invalid content reaching the live site      | possible if CI was ignored             | blocked: content check runs before every build |
+| Unit tests (Vitest)                         | 18                                     | 24                                      |
+| End-to-end tests (Playwright)               | 38, 37 pass, 1 skip                    | 42, 41 pass, 1 skip                     |
+| Lighthouse Home, mobile (P / A / BP / SEO)  | 99 / 100 / 100 / 100                   | 99 / 100 / 100 / 100                       |
+| Cost                                        | Rp 0                                   | Rp 0                                    |
