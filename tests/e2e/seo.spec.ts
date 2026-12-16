@@ -27,3 +27,13 @@ test("each case study has its own Open Graph image", async ({ page }) => {
     await expect(ogImage).toHaveAttribute("content", new RegExp(`/projects/${project.slug}/opengraph-image`));
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${site.url}/projects/${project.slug}`);
 });
+
+test("the old address redirects to the same page on the new address", async ({ request }) => {
+    // Header Host meniru kunjungan ke alamat lama (Fase 9b)
+    const response = await request.get("/projects?filter=all", {
+        headers: { host: "portfolio-website-nu-eight-10.vercel.app" },
+        maxRedirects: 0,
+    });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe(`${site.url}/projects?filter=all`);
+});

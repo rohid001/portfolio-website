@@ -2,7 +2,7 @@
 
 A personal portfolio website that explains my data projects in plain English, so recruiters and non-technical readers can understand each project without opening GitHub.
 
-**Live site:** https://portfolio-website-nu-eight-10.vercel.app
+**Live site:** https://rohidajisunan.vercel.app
 
 ![Home page of the portfolio: profile photo, short introduction, and featured project cards](docs/images/home.png)
 

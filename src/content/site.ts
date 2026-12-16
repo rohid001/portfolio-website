@@ -3,7 +3,8 @@
 import { profile } from "./profile.ts";
 
 export const site = {
-    url: "https://portfolio-website-nu-eight-10.vercel.app",
+    // Alamat utama website (Fase 9b). Alamat lama dialihkan ke sini di next.config.ts
+    url: "https://rohidajisunan.vercel.app",
     title: `${profile.name} | Data Portfolio`,
     description: "Data analyst, data scientist, and data engineer in Malang, Indonesia. Case studies of data pipelines, dashboards, and AI projects, explained in plain English.",
     locale: "en_US",
