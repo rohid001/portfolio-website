@@ -118,3 +118,9 @@ Home page (same day, same method): 99 / 100 / 100 / 100.
 | End-to-end tests (Playwright)               | 38, 37 pass, 1 skip                    | 42, 41 pass, 1 skip                     |
 | Lighthouse Home, mobile (P / A / BP / SEO)  | 99 / 100 / 100 / 100                   | 100 / 100 / 100 / 100                       |
 | Cost                                        | Rp 0                                   | Rp 0                                    |
+
+## Fase 9b New address
+
+- Date: 2026-12-16
+- New URL: https://rohidajisunan.vercel.app (old URL redirects with 308)
+- Address length: 48 characters before, 32 after (with https://)
